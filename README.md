@@ -80,6 +80,18 @@ windows 下可以试用这个方法
 powershell -ExecutionPolicy Bypass -File .\cargo-mask.ps1
 ```
 
+关闭当前的 PowerShell 窗口，重新打开一个新的 PowerShell，然后运行下面两行命令验证最终效果：
+```powershell
+# 1. 验证第一行是否为 C:\Users\Lenovo\.whizzler\bin\cargo.cmd
+where.exe cargo
+
+# 2. 验证通过 cargo 实际调用到了 whizzler（应输出 whizzler 的版本号）
+cargo --version
+```
+请谨慎使用此类代码。
+• 如果 where.exe cargo 第一行显示 C:\Users\Lenovo\.whizzler\bin\cargo.cmd，说明全局路径优先级已经生效。
+• 如果 cargo --version 显示 whizzler 1.x.x，说明以后无论是你自己还是 OpenCode 运行 cargo build / cargo test，都会自动走 whizzler 了。
+
 ## 许可证
 
 Apache-2.0 License
