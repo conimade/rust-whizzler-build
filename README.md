@@ -60,6 +60,19 @@ git submodule add https://github.com/conimade/rust-whizzler-build.git .opencode/
 }
 ```
 
+
+### Opencode AGENTS.md 配置
+
+把这份内容放在全局规则文件 ~/.config/opencode/AGENTS.md 中，这样所有新创建的 Rust 项目都会自动继承，连每个项目单独建文件都省了。
+
+```markdown
+# 构建与编译规范
+
+- 在本项目中执行任何 Rust 编译、运行、测试或代码检查（build / test / check / clippy / run）前，**必须优先加载并严格遵循 `rust-whizzler-build` 技能**，使用 `whizzler` 替代原生 `cargo`。
+- 若检测到系统未安装 `whizzler`，按 `rust-whizzler-build` 技能中的步骤自动下载安装，仅在安装失败时回退使用 `cargo`。
+
+```
+
 ## 许可证
 
 Apache-2.0 License
