@@ -73,6 +73,13 @@ git submodule add https://github.com/conimade/rust-whizzler-build.git .opencode/
 
 ```
 
+### Cargo 平替
+
+windows 下可以试用这个方法
+```
+powershell -ExecutionPolicy Bypass -File .\cargo-mask.ps1
+```
+
 ## 许可证
 
 Apache-2.0 License
