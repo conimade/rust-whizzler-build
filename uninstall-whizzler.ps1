@@ -1,4 +1,4 @@
-# uninstall-whizzler.ps1
+﻿# uninstall-whizzler.ps1
 $ErrorActionPreference = "SilentlyContinue"
 
 Write-Host "=== 开始卸载 Whizzler 及 rust-whizzler-build 配置 ===" -ForegroundColor Cyan
