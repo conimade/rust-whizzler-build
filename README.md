@@ -92,6 +92,27 @@ cargo --version
 • 如果 where.exe cargo 第一行显示 C:\Users\Lenovo\.whizzler\bin\cargo.cmd，说明全局路径优先级已经生效。
 • 如果 cargo --version 显示 whizzler 1.x.x，说明以后无论是你自己还是 OpenCode 运行 cargo build / cargo test，都会自动走 whizzler 了。
 
+
+### 卸载运行与验证步骤
+
+1. 执行脚本（在脚本所在目录打开 PowerShell 运行）：
+```powershell
+powershell -ExecutionPolicy Bypass -File .\uninstall-whizzler.ps1
+```
+请谨慎使用此类代码。
+
+2. 重启终端并验证：
+关闭当前 PowerShell 窗口，重新打开一个新的 PowerShell，运行以下命令确认 cargo 已恢复为官方原版：
+```powershell
+where.exe cargo
+cargo --version
+```
+请谨慎使用此类代码。
+
+• 只要 where.exe cargo 显示的是 C:\Users\你的用户名\.cargo\bin\cargo.exe 且不再包含 .whizzler，即表示清理干净。
+(注：如果你之前在某个单独的 Rust 项目中用方式二或方式三安装了 .opencode/skills/rust-whizzler-build，进入该项目目录执行 Remove-Item -Recurse -Force .opencode\skills\rust-whizzler-build 即可。)
+
+
 ## 许可证
 
 Apache-2.0 License
