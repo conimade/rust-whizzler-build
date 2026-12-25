@@ -15,8 +15,19 @@
 
 将仓库克隆或复制 `SKILL.md` 到 OpenCode 全局技能目录：
 
+####  Linux
 ```bash
 git clone https://github.com/conimade/rust-whizzler-build.git ~/.config/opencode/skills/rust-whizzler-build
+```
+
+#### Windows
+```powershell
+# 1. 创建目标目录（如果已存在不会报错）
+New-Item -ItemType Directory -Force -Path "$HOME\.config\opencode\skills" | Out-Null
+
+# 2. 克隆完整仓库地址到目标路径
+git clone  https://github.com/conimade/rust-whizzler-build.git "$HOME\.config\opencode\skills\rust-whizzler-build"
+
 ```
 
 ### 方式二：单个项目内安装
